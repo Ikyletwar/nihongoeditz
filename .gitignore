@@ -1,0 +1,9 @@
+# Runtime cache & scratch
+cache/
+backup/
+__pycache__/
+*.pyc
+.ffprof*/
+docs/_*
+# Local browser profiles / temp
+.tmp/

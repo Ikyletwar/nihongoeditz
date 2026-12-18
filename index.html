@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NihongoEditz">
+  <style>
+    html,body{margin:0;background:#09090a;color:#f4f4f5;font:14px/1.5 "Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .tv-entry{max-width:76rem;margin:0 auto;padding:0 1rem 3rem}
+    .tv-entry nav{display:flex;flex-wrap:nowrap;align-items:center;gap:.75rem;overflow-x:auto;height:56px;margin:0 -1rem 1.5rem;padding:0 1rem;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;scrollbar-width:none}
+    .tv-entry nav::-webkit-scrollbar{display:none}
+    .tv-entry nav a{color:#a9a9b1;text-decoration:none;font-size:.82rem;font-weight:500}
+    .tv-entry nav a:first-child{color:#fff;font-weight:600}
+    .tv-entry h1{margin:0 0 .6rem;font-size:clamp(1.6rem,4.5vw,2.5rem);font-weight:700;line-height:1.15;letter-spacing:-.025em;color:#fff}
+    .tv-entry p{margin:0 0 1.25rem;max-width:44rem;color:#a9a9b1;font-size:.95rem;line-height:1.55}
+    .tv-entry p a{color:#e4e4e7;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22)}
+    .tv-entry h2{margin:1.75rem 0 .85rem;font-size:1.05rem;font-weight:600;color:#f4f4f5;letter-spacing:-.01em}
+    .tv-entry ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:.65rem}
+    .tv-entry li a{display:flex;align-items:flex-end;min-height:92px;padding:.75rem;border-radius:12px;background:#111113;border:1px solid rgba(255,255,255,.08);color:#f4f4f5;text-decoration:none;font-size:.84rem;font-weight:500;line-height:1.3}
+    .tv-entry section{margin-top:2rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.08)}
+    .tv-entry video{display:block;width:min(100%,360px);max-height:70vh;border-radius:12px;background:#111}
+    .ne-creator{max-width:76rem;margin:0 auto;padding:2rem 1rem 3rem}
+    .ne-card{display:flex;flex-direction:column;align-items:center;gap:1.5rem;padding:2rem 1.5rem;border:1px solid rgba(255,255,255,.08);border-radius:20px;background:#111113;max-width:780px;margin:0 auto;text-align:center}
+    .ne-avatar{width:128px;height:128px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:2px solid rgba(215,255,58,.5);background:#1a1a1d}
+    .ne-badge{display:inline-block;padding:.25rem .7rem;border-radius:999px;border:1px solid rgba(215,255,58,.45);color:#d7ff3a;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,monospace}
+    .ne-name{margin:.55rem 0 0;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.15}
+    .ne-alias{margin:.3rem 0 0;color:#a9a9b1;font-size:.95rem}
+    .ne-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin:1.35rem 0 0;width:100%}
+    .ne-facts div{padding:.85rem .9rem;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#0d0d0f}
+    .ne-facts dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;color:#6b6b74;font-family:ui-monospace,SFMono-Regular,monospace}
+    .ne-facts dd{margin:.35rem 0 0;color:#f4f4f5;font-size:.95rem;font-weight:600}
+    @media(min-width:640px){.ne-card{flex-direction:row;text-align:left;padding:2.5rem}.ne-info{flex:1;min-width:0}}
+    .ne-socials{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.15rem}
+    .ne-socials a{padding:.45rem .75rem;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:#0d0d0f;color:#d4d4d8;text-decoration:none;font-size:.8rem;font-weight:500;transition:border-color .15s,color .15s}
+    .ne-socials a:hover{border-color:rgba(215,255,58,.5);color:#d7ff3a}
+  </style>
+  <meta name="description" content="Pilih template CapCut dan preset Alight Motion yang lagi viral, atau tempel link TikTok dan YouTube. Ganti pakai fotomu sendiri, lalu simpan jadi video MP4.">
+  <link rel="canonical" href="/id">
+  <link rel="alternate" hreflang="en" href="/">
+  <link rel="alternate" hreflang="id" href="/id">
+  <link rel="alternate" hreflang="x-default" href="/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NihongoEditz">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="NihongoEditz">
+  <meta property="og:description" content="Pilih template CapCut dan preset Alight Motion yang lagi viral, atau tempel link TikTok dan YouTube. Ganti pakai fotomu sendiri, lalu simpan jadi video MP4.">
+  <meta property="og:url" content="/id">
+  <meta property="og:image" content="/app/social-card.svg">
+  <meta property="og:image:alt" content="NihongoEditz">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NihongoEditz">
+  <meta name="twitter:description" content="Pilih template CapCut dan preset Alight Motion yang lagi viral, atau tempel link TikTok dan YouTube. Ganti pakai fotomu sendiri, lalu simpan jadi video MP4.">
+  <meta name="twitter:image" content="/app/social-card.svg">
+  <meta name="twitter:image:alt" content="NihongoEditz">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"/#org","name":"NihongoEditz","url":"/","logo":{"@type":"ImageObject","url":"/app/nihongo-mark.svg","width":192,"height":192}},{"@type":"WebSite","@id":"/#website","name":"NihongoEditz","alternateName":["NihongoEditz","nihongoeditz"],"url":"/","inLanguage":["en","id"],"publisher":{"@id":"/#org"}},{"@type":"WebApplication","@id":"/id#app","name":"NihongoEditz","url":"/id","inLanguage":"id","applicationCategory":"MultimediaApplication","operatingSystem":"Any","description":"Pilih template CapCut dan preset Alight Motion, ganti pakai fotomu sendiri, lalu simpan jadi video MP4.","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"}}]}</script>
+  <title>NihongoEditz</title>
+  <link rel="icon" href="/app/nihongo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/app/nihongo-mark.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/app/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+
+  <script type="importmap">{ "imports": { "mediabunny": "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/lib/mediabunny.mjs" } }</script>
+  <script type="module" crossorigin src="/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/index-BDaqgwkf.js"></script>
+  <link rel="modulepreload" crossorigin href="/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/react-vendor-CEljCMst.js">
+  <link rel="modulepreload" crossorigin href="/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/ui-vendor-Bf-_hXep.js">
+  <link rel="stylesheet" crossorigin href="/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/index-kr_BcoKP.css">
+</head>
+<body class="bg-[#09090a] text-[#f4f4f5] antialiased selection:bg-[#d7ff3a]/30 selection:text-white">
+  <div id="root"><div class="tv-entry"><main><nav aria-label="Navigasi utama"><a href="/id">Semua Template</a> <a href="/id/alight-motion">Preset Alight Motion</a> <a href="/id/capcut">Template CapCut</a> <a href="/id/how-it-works">Cara Pakai</a> <a href="/id/creator">Creator</a> <a href="/id/privacy">Kebijakan Privasi</a> <a href="/id/terms">Ketentuan Layanan</a> <a href="/" hreflang="en">English</a></nav><h1>Template CapCut &amp; Preset Alight Motion Online</h1><p>Pilih template CapCut dan preset Alight Motion yang lagi viral, atau tempel link TikTok dan YouTube. Ganti pakai fotomu sendiri, lalu simpan jadi video MP4.</p><h2>Pakai template yang sudah ada</h2><ul><li><a href="/id/t/208">#Ryzenzkidss: Pak Ko Di</a></li><li><a href="/id/t/68">Datang Lagi Lagi</a></li><li><a href="/id/t/118">zauriprst🗿👍 9:16 || #120</a></li><li><a href="/id/t/59">kau tersenyum mesra</a></li><li><a href="/id/t/173">New Project 19</a></li><li><a href="/id/t/197">Prstdap || 1203</a></li><li><a href="/id/t/110">Proyek Baru 201</a></li><li><a href="/id/t/221">zyunprst</a></li><li><a href="/id/t/69">yuraprst☕ instinct 404 hardtekk</a></li><li><a href="/id/t/278">Kau pikir</a></li><li><a href="/id/t/145">Yuraprst☕ 9:16</a></li><li><a href="/id/t/196">9:16 | jj tolong aku</a></li><li><a href="/id/t/111">#Ruzenzkidss: Melody Unknow</a></li><li><a href="/id/t/238">dentzy_prst | kalau di ceritain mah</a></li><li><a href="/id/t/282">YinxzWangyy✨1:1</a></li><li><a href="/id/t/286">MY MINE GW</a></li><li><a href="/id/t/101">Mutzz Cr@CelzPredet🍁9:16</a></li><li><a href="/id/t/295">Yukaapleset 1:1🍁 #285</a></li><li><a href="/id/t/117">zauriprst🗿👍 1:1 || #120</a></li><li><a href="/id/t/218">project Hanzz - 495 - jngan lupa CR</a></li><li><a href="/id/t/328">Project chisato || 1:1 || #5</a></li><li><a href="/id/t/50">dulu something sekarang nothing</a></li><li><a href="/id/t/109">Bayu || db</a></li><li><a href="/id/t/355">cr dong bg</a></li><li><a href="/id/t/301">wiro - vallzy✨</a></li><li><a href="/id/t/292">gratata kadang bernyanyi</a></li><li><a href="/id/t/226">Yuraprst ☕1:1</a></li><li><a href="/id/t/298">ZidanNewbie`AP || Collab 3</a></li><li><a href="/id/t/262">FaJaruzumaki 🦊 | 9:16</a></li><li><a href="/id/t/252">XXZY || BAGIAN 527</a></li><li><a href="/id/t/1120">#770</a></li><li><a href="/id/t/288">Axell - bosan dengan goyanganmu</a></li><li><a href="/id/t/116">berempat</a></li><li><a href="/id/t/38">100c/o CINTAKU &gt;//&lt;</a></li><li><a href="/id/t/1176">Project gabut by</a></li><li><a href="/id/t/96">9:16</a></li><li><a href="/id/t/151">Yukaapleset 1:1🍁 #291</a></li><li><a href="/id/t/232">Colyneprst 🍻 || 9:16 || #227</a></li><li><a href="/id/t/165">apa aku pernah mengeluh</a></li><li><a href="/id/t/264">9:16 || boxing again</a></li><li><a href="/id/t/281">YinxzWangyy✨9:16</a></li><li><a href="/id/t/157">HOLD ON CR: VEELL</a></li><li><a href="/id/t/133">#33</a></li><li><a href="/id/t/195">1:1 | jj tolong aku</a></li><li><a href="/id/t/134">China Timur</a></li><li><a href="/id/t/144">Yuraprst☕ 1:1</a></li><li><a href="/id/t/1256">gokaizenrealcuy kecee</a></li><li><a href="/id/t/1505">oh adek sayang - prstcuyz</a></li><li><a href="/id/t/141">BINTANG LIMA</a></li><li><a href="/id/t/186">is ok | wddprst</a></li><li><a href="/id/t/222">paizz - 0_0 slowed reverb</a></li><li><a href="/id/t/294">Yukaapleset 9:16🍁 #285</a></li><li><a href="/id/t/204">manis manis manja || cc 2k dm</a></li><li><a href="/id/t/273">1:1</a></li><li><a href="/id/t/327">Project chisato || 9:16 || #5</a></li><li><a href="/id/t/142">Prstdap || 1163</a></li><li><a href="/id/t/125">Proyek Baru</a></li><li><a href="/id/t/94">Darkside</a></li><li><a href="/id/t/3468">#770</a></li><li><a href="/id/t/372">kasih tau rcti bos</a></li></ul><section><h2>Bikin video dari template, langsung di browser</h2><p>Mulai dari preset Alight Motion atau template CapCut yang sudah ada, atau tempel link share asli kalau kamu sudah punya desainnya.</p><p>Pilih template yang jumlah fotonya pas. Cek hasilnya di editor sebelum ekspor ke MP4.</p><p><a href="/id/how-it-works">Panduan lengkap</a></p></section></main></div></div>
+</body>
+</html>
