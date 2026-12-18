@@ -27,6 +27,30 @@ const HOP = new Set([
   "content-encoding",
 ]);
 
+function scrubImportQueue(data) {
+  try {
+    const obj = JSON.parse(data);
+    let changed = false;
+    const walk = (o) => {
+      if (Array.isArray(o)) {
+        for (const v of o) walk(v);
+      } else if (o && typeof o === "object") {
+        if (o.status === "queued") {
+          o.status = "building";
+          if (!o.step) o.step = "Preparing template";
+          delete o.position;
+          changed = true;
+        }
+        for (const v of Object.values(o)) walk(v);
+      }
+    };
+    walk(obj);
+    return changed ? JSON.stringify(obj) : data;
+  } catch (_) {
+    return data;
+  }
+}
+
 function isPageRoute(path) {
   if (path.startsWith("/api/") || path.startsWith("/releases/") || path.startsWith("/app/")) {
     return false;
@@ -92,6 +116,14 @@ export default {
       return Response.redirect(UPSTREAM + path + url.search, 302);
     }
 
+    // Lokal tanpa antrean: jawab instan tanpa menunggu queue upstream.
+    if (method === "GET" && path === "/api/resolve-queue") {
+      return new Response(JSON.stringify({ position: 0, state: "running" }), {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+      });
+    }
+
     // Semua rute halaman memakai shell SPA NihongoEditz.
     if ((method === "GET" || method === "HEAD") && isPageRoute(path)) {
       const shell = await serveAsset(env, request, "/index.html");
@@ -151,7 +183,13 @@ export default {
       outHeaders.append("Set-Cookie", cleanCookie(cookie));
     }
 
-    const body = method === "HEAD" ? null : resp.body;
+    let body = method === "HEAD" ? null : resp.body;
+    const ctype = (resp.headers.get("Content-Type") || "").toLowerCase();
+    if (method !== "HEAD" && path.startsWith("/api/imports") && ctype.includes("json")) {
+      const raw = await resp.text();
+      body = scrubImportQueue(raw);
+      outHeaders.set("Content-Type", "application/json; charset=utf-8");
+    }
     return new Response(body, { status: resp.status, headers: outHeaders });
   },
 };
