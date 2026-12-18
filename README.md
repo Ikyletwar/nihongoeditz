@@ -133,7 +133,7 @@ wrangler deploy           # terbit ke https://nihongoeditz.ikyletwar.workers.dev
                ▼
 ┌────────────────────────────────────────────────────────────┐
 │                  serve.py (ThreadingHTTPServer)             │
-│                  Python stdlib, bind 127.0.0.1              │
+│                  Python stdlib, bind 0.0.0.0                │
 ├────────────────────────────────────────────────────────────┤
 │ 1. Page route (tanpa ekstensi)                             │
 │    /id, /id/creator, /creator, /id/t/123, ...              │
@@ -173,7 +173,7 @@ wrangler deploy           # terbit ke https://nihongoeditz.ikyletwar.workers.dev
 - **Base API** diatur oleh konstanta `UPSTREAM` di bagian atas `serve.py`.
 - **Header hop-by-hop** (`Connection`, `Transfer-Encoding`, `Content-Length`, dll.) dibuang sebelum respons dikirim ke browser.
 - **Set-Cookie** dari API dibersihkan dari atribut `Domain` dan `Secure` agar cookie dapat dipakai di `127.0.0.1`.
-- **Referer/Origin** lokal (`127.0.0.1` / `localhost`) ditulis ulang agar sesuai dengan API.
+- **Referer/Origin** lokal (`127.0.0.1`, `localhost`, atau IP LAN saat diakses lewat `Host`) ditulis ulang agar sesuai dengan API.
 - **Cache key**: `sha1(target)` ditambah `sha1(cookie|authorization)` — respons untuk sesi berbeda tidak saling menimpa.
 - **Batas cache**: `MAX_CACHE = 8 * 1024 * 1024` (8 MB). Respons lebih besar dialirkan langsung tanpa disimpan.
 - **Cache file**: `cache/<sha1>.bin` (body) dan `cache/<sha1>.json` (status + headers + auth).
@@ -244,12 +244,14 @@ cd nihongoeditz
 # http://127.0.0.1:8099/id
 # http://127.0.0.1:8099/          (English)
 # http://127.0.0.1:8099/id/creator
+# http://<IP-WiFi-kamu>:8099/id    (HP di Wi-Fi yang sama)
 ```
 
 Output saat server aktif:
 
 ```text
 NihongoEditz -> http://127.0.0.1:8099/
+Wi-Fi/LAN     -> http://192.168.x.x:8099/ (HP lain di jaringan yang sama)
 ```
 
 Hentikan server dengan `Ctrl+C`.
@@ -264,7 +266,7 @@ nohup /usr/bin/python3 serve.py 8099 >serve.log 2>&1 &
 ### Catatan lingkungan
 
 - Di sebagian sistem, `python3` default (mis. dari uv) bisa bermasalah. Gunakan interpreter sistem **`/usr/bin/python3`**.
-- `serve.py` hanya mendengarkan di `127.0.0.1`; aman untuk pemakaian lokal.
+- `serve.py` bind ke `0.0.0.0` secara default agar bisa diakses HP di Wi-Fi yang sama. Untuk mode lokal saja: `HOST=127.0.0.1 /usr/bin/python3 serve.py 8099`.
 
 ---
 
@@ -425,7 +427,7 @@ Log server ditulis ke stderr; setiap request terlihat seperti `127.0.0.1 "GET /i
 ## 🔒 Keamanan & Batasan
 
 - **Tidak ada kredensial yang disimpan di repo.** Folder `cache/` (yang bisa memuat cookie sesi) dan `backup/` dikecualikan lewat `.gitignore`.
-- **Server lokal** hanya bind ke `127.0.0.1` — jangan diekspos ke publik tanpa autentikasi/rate limit.
+- **Server lokal** default bind ke `0.0.0.0` (bisa diakses perangkat di Wi-Fi yang sama); gunakan `HOST=127.0.0.1 /usr/bin/python3 serve.py 8099` jika ingin lokal saja, dan jangan diekspos ke internet tanpa autentikasi/rate limit.
 - **Cookie** dari API diteruskan oleh server; atribut `Secure`/`Domain` disesuaikan agar dapat dipakai di loopback. Jangan gunakan dengan akun sensitif.
 - **Keterbatasan:** fitur yang memerlukan backend bergantung pada ketersediaan API data; jika API berubah/mati, sebagian fitur dapat gagal.
 - **Login** dihapus dari UI; alur yang membutuhkan sesi akun tidak disediakan.

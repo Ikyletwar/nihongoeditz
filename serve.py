@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """NihongoEditz — lokal web server.
 
-Melayani situs di http://127.0.0.1:8099/ :
+Melayani situs di http://127.0.0.1:8099/ dan IP Wi-Fi (0.0.0.0) :
   * aset frontend NihongoEditz dilayani dari disk
   * permintaan data diteruskan ke API layanan dan di-cache di cache/
   * preview video (/api/t/<id>/preview) diarahkan 302 ke server media agar
@@ -15,6 +15,7 @@ import json
 import os
 import pathlib
 import re
+import socket
 import ssl
 import sys
 import urllib.error
@@ -29,10 +30,18 @@ SITE = HERE / "public"
 CACHE.mkdir(exist_ok=True)
 MAX_CACHE = 8 * 1024 * 1024  # cache GET bodies up to this size
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8099"))
+HOST = os.environ.get("HOST", "0.0.0.0")
 BROWSER_UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 )
+
+def url_host(url):
+    try:
+        return urllib.parse.urlsplit(url).hostname
+    except ValueError:
+        return None
+
 SEED = {
     "/id": "index.html",
     "/id/creator": "index.html",
@@ -148,12 +157,19 @@ class Handler(BaseHTTPRequestHandler):
             if v:
                 req.add_header(h, v)
         ref = self.headers.get("Referer", "")
-        if ref and ("127.0.0.1" in ref or "localhost" in ref):
-            ref = UPSTREAM + "/"
+        host_header = self.headers.get("Host", "")
+        try:
+            local_host = urllib.parse.urlsplit("//" + host_header).hostname or ""
+        except ValueError:
+            local_host = ""
+        local_hosts = {"127.0.0.1", "localhost", "::1", local_host}
+        if ref and url_host(ref) in local_hosts:
+            parsed_ref = urllib.parse.urlsplit(ref)
+            ref = UPSTREAM + (parsed_ref.path or "/") + ("?" + parsed_ref.query if parsed_ref.query else "")
         if ref:
             req.add_header("Referer", ref)
         origin = self.headers.get("Origin", "")
-        if origin and ("127.0.0.1" in origin or "localhost" in origin):
+        if origin and url_host(origin) in local_hosts:
             origin = UPSTREAM
         if origin:
             req.add_header("Origin", origin)
@@ -286,8 +302,20 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"NihongoEditz -> http://127.0.0.1:{PORT}/")
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"NihongoEditz -> http://127.0.0.1:{PORT}/", flush=True)
+    if HOST in ("0.0.0.0", ""):
+        try:
+            probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            probe.connect(("8.8.8.8", 80))
+            lan_ip = probe.getsockname()[0]
+            probe.close()
+        except OSError:
+            lan_ip = ""
+        if lan_ip:
+            print(f"Wi-Fi/LAN     -> http://{lan_ip}:{PORT}/ (HP lain di jaringan yang sama)", flush=True)
+    else:
+        print(f"Bind          -> http://{HOST}:{PORT}/", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
