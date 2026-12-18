@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090a">
+  <title>NihongoEditz — Template CapCut & Alight Motion</title>
+  <meta name="description" content="NihongoEditz — platform template CapCut & preset Alight Motion karya Hizkia Letwar. Pilih template, ganti foto, preview video, editor di browser, ekspor MP4, plus halaman Creator.">
+  <link rel="icon" href="nihongo-mark.svg" type="image/svg+xml">
+  <style>
+    :root{--bg:#09090a;--panel:#111113;--panel2:#0d0d0f;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--text:#f4f4f5;--muted:#a9a9b1;--dim:#6b6b74;--lime:#d7ff3a;--radius:18px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(900px 420px at 50% -80px,rgba(215,255,58,.10),transparent 70%),var(--bg);color:var(--text);font:15px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+    header.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:rgba(9,9,10,.78);border-bottom:1px solid var(--line)}
+    .top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.03em;font-size:19px}
+    .brand img{width:28px;height:28px;border-radius:7px}
+    nav.topnav{display:flex;gap:18px;flex-wrap:wrap}
+    nav.topnav a{text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:500}
+    nav.topnav a:hover{color:#fff}
+    .hero{padding:74px 0 42px;text-align:center}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid rgba(215,255,58,.4);border-radius:999px;color:var(--lime);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    h1.title{margin:20px 0 0;font-size:clamp(38px,7.4vw,76px);line-height:.96;letter-spacing:-.05em;font-weight:800}
+    h1.title em{font-style:normal;color:var(--lime)}
+    .lede{max-width:660px;margin:20px auto 0;color:var(--muted);font-size:clamp(14.5px,1.8vw,17px)}
+    .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:var(--lime);color:#0a0a0b}
+    .btn.ghost{background:#1a1a1d;color:var(--text);border-color:var(--line2)}
+    .btn.ghost:hover{background:#242428}
+    .meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--dim);font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    section{padding:38px 0}
+    .kicker{margin:0 0 8px;color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    h2{margin:0 0 22px;font-size:clamp(24px,3.6vw,36px);letter-spacing:-.035em;line-height:1.05}
+    .shot{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
+    .shot img{display:block;width:100%;height:auto}
+    .shot figcaption{padding:11px 16px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .grid2{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:860px){.grid2.two{grid-template-columns:1fr 1fr}}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+    .card h3{margin:0 0 6px;font-size:15px;letter-spacing:-.01em}
+    .card p{margin:0;color:var(--muted);font-size:13.5px}
+    .num{display:inline-grid;place-items:center;width:28px;height:28px;margin-bottom:12px;border-radius:9px;background:rgba(215,255,58,.10);color:var(--lime);font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid rgba(215,255,58,.25)}
+    pre{margin:0;overflow:auto;padding:18px;border:1px solid var(--line);border-radius:14px;background:#0b0b0d;color:#e4e4e7;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+    pre .c{color:#6b6b74}
+    pre .g{color:var(--lime)}
+    .split{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:900px){.split{grid-template-columns:1.15fr .85fr;align-items:start}}
+    .creator{display:flex;gap:18px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+    .creator img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid rgba(215,255,58,.5);flex:0 0 auto;background:#1a1a1d}
+    .creator .badge{display:inline-block;padding:3px 9px;border-radius:999px;border:1px solid rgba(215,255,58,.45);color:var(--lime);font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .creator h3{margin:8px 0 0;font-size:22px;letter-spacing:-.03em}
+    .creator p{margin:2px 0 0;color:var(--muted);font-size:13px}
+    .socials{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:#d4d4d8;text-decoration:none;font-size:13px;font-weight:500}
+    .socials a:hover{border-color:rgba(215,255,58,.5);color:var(--lime)}
+    .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+    .facts div{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+    .facts dt{margin:0;color:var(--dim);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .facts dd{margin:3px 0 0;font-size:13px;font-weight:600}
+    footer.pg{margin-top:30px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:12.5px}
+    .foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .foot-in a{color:var(--muted);text-decoration:none}
+    .foot-in a:hover{color:#fff}
+    code{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./"><img src="nihongo-mark.svg" alt=""> NihongoEditz</a>
+      <nav class="topnav" aria-label="Navigasi">
+        <a href="#demo">Demo</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#mulai">Mulai</a>
+        <a href="#creator">Creator</a>
+        <a href="https://github.com/Ikyletwar/nihongoeditz">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="pill">GitHub Pages · Static Showcase</span>
+        <h1 class="title" id="hero-title">Nihongo<em>Editz</em></h1>
+        <p class="lede"><strong>NihongoEditz</strong> — platform template CapCut &amp; preset Alight Motion, preview video, editor di browser, ekspor MP4, plus halaman Creator.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/Ikyletwar/nihongoeditz">Lihat Repository</a>
+          <a class="btn ghost" href="#demo">Lihat Demo</a>
+        </div>
+        <div class="meta">
+          <span>Python stdlib server</span>
+          <span>200+ template siap pakai</span>
+          <span>ID / EN</span>
+          <span>Hizkia Letwar</span>
+        </div>
+      </section>
+
+      <section id="demo" aria-labelledby="demo-title">
+        <p class="kicker">Tampilan</p>
+        <h2 id="demo-title">Satu aplikasi, semua alur</h2>
+        <div class="grid2 two">
+          <figure class="shot">
+            <img src="home.png" alt="Halaman utama NihongoEditz dengan grid template" loading="lazy">
+            <figcaption>Halaman utama — hero, pencarian, grid template</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="creator.png" alt="Halaman Creator dengan profil Hizkia Letwar dan tautan sosial" loading="lazy">
+            <figcaption>Halaman Creator — profil, sekolah, sosial media</figcaption>
+          </figure>
+        </div>
+        <figure class="shot" style="margin-top:18px">
+          <img src="demo.gif" alt="Animated demo NihongoEditz" loading="lazy">
+          <figcaption>Demo animasi — beranda dan halaman Creator</figcaption>
+        </figure>
+      </section>
+
+      <section id="fitur" aria-labelledby="fitur-title">
+        <p class="kicker">Fitur</p>
+        <h2 id="fitur-title">Kenapa NihongoEditz?</h2>
+        <div class="cards">
+          <article class="card"><span class="num">01</span><h3>SPA React lengkap</h3><p>Tampilan, komponen, dan alur lengkap dalam satu aplikasi React — dirancang dan di-branding penuh sebagai NihongoEditz.</p></article>
+          <article class="card"><span class="num">02</span><h3>Template CapCut &amp; Alight Motion</h3><p>Grid template dengan cover, durasi, rasio, pencarian, filter koleksi, dan tab “Template saya”.</p></article>
+          <article class="card"><span class="num">03</span><h3>Import dari link</h3><p>Tempel link CapCut, Alight Motion, TikTok, atau YouTube yang punya link template — server aplikasi memprosesnya otomatis.</p></article>
+          <article class="card"><span class="num">04</span><h3>Preview hemat kuota</h3><p>Video preview diarahkan 302 ke server data, tidak disimpan di server lokal, jadi cache tetap ringan.</p></article>
+          <article class="card"><span class="num">05</span><h3>Editor &amp; ekspor MP4</h3><p>Ganti foto, atur teks, dan ekspor video langsung di browser memakai mesin preview yang sama.</p></article>
+          <article class="card"><span class="num">06</span><h3>Branding NihongoEditz</h3><p>Judul, meta, manifest, favicon, logo, dan halaman Creator dengan profil Hizkia Letwar plus TikTok / Instagram / GitHub.</p></article>
+          <article class="card"><span class="num">07</span><h3>Tanpa login</h3><p>Tombol Google Sign in dihapus; situs dipakai tanpa akun.</p></article>
+          <article class="card"><span class="num">08</span><h3>Dua bahasa</h3><p>Rute <code>/id</code> dan <code>/</code> (EN), termasuk <code>/id/creator</code> dan <code>/creator</code>.</p></article>
+        </div>
+      </section>
+
+      <section id="mulai" aria-labelledby="mulai-title">
+        <p class="kicker">Quick start</p>
+        <h2 id="mulai-title">Jalankan penuh di komputer</h2>
+        <div class="split">
+          <pre><span class="c"># 1. unduh repositori</span>
+git clone https://github.com/Ikyletwar/nihongoeditz.git
+cd nihongoeditz
+
+<span class="c"># 2. jalankan server proxy lokal (Python stdlib)</span>
+<span class="g">/usr/bin/python3 serve.py 8099</span>
+
+<span class="c"># 3. buka di browser</span>
+http://127.0.0.1:8099/id
+
+<span class="c"># kalau python3 default bermasalah di distro tertentu:</span>
+<span class="c"># pkg python3-venv / gunakan /usr/bin/python3</span></pre>
+          <div class="card">
+            <h3>Kenapa perlu server lokal?</h3>
+            <p style="margin-bottom:10px">Bagian <strong>frontend</strong> (HTML, CSS, JS) tersedia di repo ini. Data template, preview, import link, cookie sesi, dan editor dilayani oleh API data lewat <code>serve.py</code>.</p>
+            <p style="margin-bottom:10px"><code>serve.py</code> menyajikan aset lokal, meneruskan permintaan data ke API, menyimpan cache GET, dan meneruskan POST/PUT/PATCH/DELETE.</p>
+            <p>GitHub Pages hanya menghosting file statis, jadi halaman ini adalah <strong>showcase</strong> — untuk aplikasi penuh jalankan server lokal di atas.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="creator" aria-labelledby="creator-title">
+        <p class="kicker">Pemilik</p>
+        <h2 id="creator-title">Creator</h2>
+        <div class="creator">
+          <img src="creator-avatar.jpg" alt="Foto profil Hizkia Letwar">
+          <div>
+            <span class="badge">Creator</span>
+            <h3>Hizkia Letwar</h3>
+            <p>aka “Nihongo?” · SMK Negeri 1 Maluku Tengah · TJKT · Kelas XI</p>
+          </div>
+        </div>
+        <div class="socials">
+          <a href="https://www.tiktok.com/@ikyletwar" target="_blank" rel="noopener noreferrer">TikTok @ikyletwar</a>
+          <a href="https://www.instagram.com/ikyletwar" target="_blank" rel="noopener noreferrer">Instagram @ikyletwar</a>
+          <a href="https://github.com/ikyletwar" target="_blank" rel="noopener noreferrer">GitHub @ikyletwar</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pg">
+    <div class="wrap foot-in">
+      <span>© 2026 NihongoEditz · dibuat oleh Hizkia Letwar</span>
+      <span><a href="https://github.com/Ikyletwar/nihongoeditz">GitHub Repository</a> · <a href="https://github.com/Ikyletwar/nihongoeditz#readme">README lengkap</a></span>
+    </div>
+  </footer>
+</body>
+</html>

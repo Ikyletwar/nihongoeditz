@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""NihongoEditz — local clone of the template browser.
+"""NihongoEditz — lokal web server.
 
-Serves the site locally at http://127.0.0.1:8099/ :
-  * already-downloaded frontend files are served from disk (seed/)
-  * every other path is fetched from the live site on demand and cached in cache/
-  * video previews (/api/t/<id>/preview) are 302-redirected to the live site so
-    the big files are never stored locally
-  * POST/PATCH/PUT/DELETE are forwarded to the live site (editor/import/API work)
+Melayani situs di http://127.0.0.1:8099/ :
+  * aset frontend NihongoEditz dilayani dari disk
+  * permintaan data diteruskan ke API layanan dan di-cache di cache/
+  * preview video (/api/t/<id>/preview) diarahkan 302 ke server media agar
+    file besar tidak disimpan lokal
+  * POST/PATCH/PUT/DELETE diteruskan ke API (editor/import/akun)
 
 Usage: python3 serve.py [port]
 """
@@ -195,14 +195,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             resp = self.fetch(method, body)
         except Exception as e:
-            self.log_error("upstream fetch failed: %s", e)
+            self.log_error("data fetch failed: %s", e)
             if method == "GET":
                 seeded = SEED.get("/id")
                 if seeded and (HERE / seeded).exists():
                     data = (HERE / seeded).read_bytes()
                     return self.send_body(200, {"Content-Type": "text/html; charset=utf-8"}, data)
             return self.send_body(502, {"Content-Type": "text/plain; charset=utf-8"},
-                                  ("Upstream unavailable: %s" % e).encode())
+                                  ("Data service unavailable: %s" % e).encode())
         try:
             status = resp.status
             headers = strip_hop(dict(resp.headers.items()))
@@ -210,7 +210,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             status = 502
             headers = {"Content-Type": "text/plain; charset=utf-8"}
-            return self.send_body(status, headers, b"bad upstream response")
+            return self.send_body(status, headers, b"bad data response")
         if method != "GET" or status not in (200,) or ctype.startswith("video/") \
                 or "Content-Range" in headers:
             # stream without caching
@@ -286,7 +286,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"NihongoEditz clone -> http://127.0.0.1:{PORT}/")
+    print(f"NihongoEditz -> http://127.0.0.1:{PORT}/")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
