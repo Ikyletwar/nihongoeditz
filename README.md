@@ -1,6 +1,7 @@
 # NihongoEditz
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-aktif-d7ff3a?style=for-the-badge&logo=github&logoColor=09090a)](https://ikyletwar.github.io/nihongoeditz/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-aktif-f38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://nihongoeditz.ikyletwar.workers.dev/id)
 [![Repository](https://img.shields.io/badge/GitHub-Ikyletwar%2Fnihongoeditz-181717?style=for-the-badge&logo=github)](https://github.com/Ikyletwar/nihongoeditz)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-d7ff3a?style=for-the-badge)](LICENSE)
@@ -106,13 +107,15 @@ cd nihongoeditz
 
 ### 3. Aplikasi penuh di Cloudflare Workers (gratis, selalu aktif)
 
+👉 **https://nihongoeditz.ikyletwar.workers.dev/id**
+
 Frontend ada di `public/` (diunggah sebagai **Workers Static Assets**), sedangkan API, cookie, dan redirect preview diproksi oleh `cloudflare/worker.js`. Cocok untuk pemakaian jangka panjang: tidak tidur seperti hosting gratis lain, tanpa kartu kredit, dan tersedia HTTPS.
 
 ```bash
 npm install -g wrangler   # sekali saja
 wrangler login            # buka browser, izinkan akun Cloudflare
 wrangler dev --port 8787  # uji lokal di http://127.0.0.1:8787/id
-wrangler deploy           # terbit ke https://nihongoeditz.<subdomain>.workers.dev/id
+wrangler deploy           # terbit ke https://nihongoeditz.ikyletwar.workers.dev/id
 ```
 
 > Plan **Cloudflare Workers Free**: 100.000 request/hari, 10 ms CPU/request, aset statis gratis. Kuota API upstream tetap mengikuti layanan data yang dipakai. `.wrangler/` dan `cache/` tidak di-commit.
