@@ -29,7 +29,7 @@ CACHE = HERE / "cache"
 SITE = HERE / "public"
 CACHE.mkdir(exist_ok=True)
 MAX_CACHE = 8 * 1024 * 1024  # cache GET bodies up to this size
-PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8099"))
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8091"))
 HOST = os.environ.get("HOST", "0.0.0.0")
 BROWSER_UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -121,6 +121,36 @@ def strip_hop(headers: dict) -> dict:
     return out
 
 
+def scrub_import_queue(data: bytes) -> bytes:
+    """Lokal: sembunyikan status antrean upstream dari UI."""
+    try:
+        obj = json.loads(data)
+    except Exception:
+        return data
+
+    changed = False
+
+    def walk(o):
+        nonlocal changed
+        if isinstance(o, dict):
+            if o.get("status") == "queued":
+                o["status"] = "building"
+                if not o.get("step"):
+                    o["step"] = "Preparing template"
+                o.pop("position", None)
+                changed = True
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    walk(obj)
+    if not changed:
+        return data
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -184,6 +214,9 @@ class Handler(BaseHTTPRequestHandler):
         target = path + ("?" + query if query else "")
         if method == "GET" and PREVIEW_RE.match(path):
             return self.redirect_preview()
+        if method == "GET" and path == "/api/resolve-queue":
+            return self.send_body(200, {"Content-Type": "application/json; charset=utf-8"},
+                                  b'{"position":0,"state":"running"}')
         auth = (self.headers.get("Cookie") or "") + "|" + (self.headers.get("Authorization") or "")
         if method == "GET":
             if is_page_route(path):
@@ -194,6 +227,11 @@ class Handler(BaseHTTPRequestHandler):
             cached = cache_read(target, auth)
             if cached:
                 meta, data = cached
+                if path.startswith("/api/imports"):
+                    ctype = next((v for k, v in meta.get("headers", {}).items()
+                                  if k.lower() == "content-type"), "")
+                    if "json" in ctype.lower():
+                        data = scrub_import_queue(data)
                 return self.send_body(meta["status"], meta["headers"], data)
             seeded = SEED.get(target)
             if seeded:
@@ -230,6 +268,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_body(status, headers, b"bad data response")
         if method != "GET" or status not in (200,) or ctype.startswith("video/") \
                 or "Content-Range" in headers:
+            if method != "GET" and path.startswith("/api/imports") and "json" in ctype.lower():
+                raw = resp.read(MAX_CACHE + 1)
+                if len(raw) <= MAX_CACHE:
+                    raw = scrub_import_queue(raw)
+                    return self.send_body(status, headers, raw)
+                return self.send_body(status, headers, raw + resp.read())
             # stream without caching
             self.send_response(status)
             has_len = False
@@ -253,6 +297,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         body_data = resp.read(MAX_CACHE + 1)
         if len(body_data) <= MAX_CACHE:
+            if path.startswith("/api/imports") and "json" in ctype.lower():
+                body_data = scrub_import_queue(body_data)
             cache_write(target, status, headers, body_data, auth)
             return self.send_body(status, headers, body_data)
         # too large to cache: stream the already-read prefix + rest
