@@ -40,6 +40,7 @@
 - [Arsitektur](#-arsitektur)
 - [Struktur Repositori](#-struktur-repositori)
 - [Menjalankan Secara Lokal](#-menjalankan-secara-lokal)
+- [Deploy ke Cloudflare Workers](#-deploy-ke-cloudflare-workers)
 - [Daftar Rute](#-daftar-rute)
 - [Identitas & Branding](#-identitas--branding)
 - [Konfigurasi & Kustomisasi](#-konfigurasi--kustomisasi)
@@ -103,6 +104,19 @@ cd nihongoeditz
 /usr/bin/python3 serve.py 8099
 ```
 
+### 3. Aplikasi penuh di Cloudflare Workers (gratis, selalu aktif)
+
+Frontend ada di `public/` (diunggah sebagai **Workers Static Assets**), sedangkan API, cookie, dan redirect preview diproksi oleh `cloudflare/worker.js`. Cocok untuk pemakaian jangka panjang: tidak tidur seperti hosting gratis lain, tanpa kartu kredit, dan tersedia HTTPS.
+
+```bash
+npm install -g wrangler   # sekali saja
+wrangler login            # buka browser, izinkan akun Cloudflare
+wrangler dev --port 8787  # uji lokal di http://127.0.0.1:8787/id
+wrangler deploy           # terbit ke https://nihongoeditz.<subdomain>.workers.dev/id
+```
+
+> Plan **Cloudflare Workers Free**: 100.000 request/hari, 10 ms CPU/request, aset statis gratis. Kuota API upstream tetap mengikuti layanan data yang dipakai. `.wrangler/` dan `cache/` tidak di-commit.
+
 ---
 
 ## 🏗️ Arsitektur
@@ -120,13 +134,13 @@ cd nihongoeditz
 ├────────────────────────────────────────────────────────────┤
 │ 1. Page route (tanpa ekstensi)                             │
 │    /id, /id/creator, /creator, /id/t/123, ...              │
-│        └──► index.html (SPA shell)                         │
+│        └──► public/index.html (SPA shell)                  │
 │                                                            │
 │ 2. Aset aplikasi (path release → file lokal)               │
-│    /releases/.../index-BDaqgwkf.js  → assets/index.js      │
-│    /releases/.../index-kr_BcoKP.css → assets/index.css     │
-│    /releases/.../react-vendor-*.js  → assets/react-vendor.js│
-│    /releases/.../ui-vendor-*.js     → assets/ui-vendor.js  │
+│    /releases/.../index-BDaqgwkf.js  → public/assets/index.js│
+│    /releases/.../index-kr_BcoKP.css → public/assets/index.css│
+│    /releases/.../react-vendor-*.js  → public/assets/react-vendor.js│
+│    /releases/.../ui-vendor-*.js     → public/assets/ui-vendor.js│
 │    /app/nihongo-mark.svg, /creator-avatar.jpg, dsb.        │
 │                                                            │
 │ 3. Preview video                                            │
@@ -137,7 +151,7 @@ cd nihongoeditz
 │    miss ──► fetch data (timeout 30s, maks cache 8 MB)      │
 │              ├── 200 non-video ≤ 8MB → simpan ke cache     │
 │              ├── video / > 8MB / Content-Range → stream    │
-│              └── error → 502 / fallback index.html (/id)   │
+│              └── error → 502 / fallback public/index.html  │
 │                                                            │
 │ 5. POST / PUT / PATCH / DELETE                             │
 │    ──► diteruskan ke server data (body diteruskan)         │
@@ -161,7 +175,7 @@ cd nihongoeditz
 - **Batas cache**: `MAX_CACHE = 8 * 1024 * 1024` (8 MB). Respons lebih besar dialirkan langsung tanpa disimpan.
 - **Cache file**: `cache/<sha1>.bin` (body) dan `cache/<sha1>.json` (status + headers + auth).
 - **Port**: argumen pertama atau env `PORT`; default `8099`.
-- **File lokal yang di-serve**: `index.html`, `assets/index.js`, `assets/index.css`, `assets/react-vendor.js`, `assets/ui-vendor.js`, `assets/creator-avatar.jpg`, `assets/creator-avatar.svg`, `assets/nihongo-mark.svg`, `assets/social-card.svg`, `assets/site.webmanifest`, `assets/sw.js`.
+- **File lokal yang di-serve**: `public/index.html`, `public/assets/index.js`, `public/assets/index.css`, `public/assets/react-vendor.js`, `public/assets/ui-vendor.js`, `public/assets/creator-avatar.jpg`, `public/assets/creator-avatar.svg`, `public/assets/nihongo-mark.svg`, `public/assets/social-card.svg`, `public/assets/site.webmanifest`, `public/assets/sw.js`.
 
 ---
 
@@ -188,8 +202,12 @@ nihongoeditz/
 │   ├── creator-avatar.jpg      # Avatar untuk halaman showcase
 │   ├── nihongo-mark.svg        # Logo untuk halaman showcase
 │   └── .nojekyll               # Nonaktifkan pemrosesan Jekyll
-├── index.html                  # SPA shell lokal
-├── serve.py                    # Server aplikasi & cache (Python stdlib)
+├── public/                     # Frontend yang dilayani server & Worker
+│   ├── index.html              # SPA shell
+│   └── assets/                 # Bundle JS/CSS, logo, avatar, manifest, sw.js
+├── cloudflare/worker.js        # Worker: aset statis + proxy API & cookie
+├── wrangler.toml               # Konfigurasi deploy Cloudflare Workers
+├── serve.py                    # Server lokal & cache (Python stdlib)
 ├── README.md                   # Dokumentasi ini
 ├── LICENSE                     # MIT
 └── .gitignore                  # cache/, backup/, __pycache__/, dll.
@@ -298,7 +316,7 @@ Semua path yang bukan `/api/*`, `/releases/*`, `/app/*` dan tidak memiliki ekste
 - **Halaman Creator:** `/id/creator` dan `/creator` — foto bulat, badge Creator, fakta sekolah, chip sosial media.
 - **Menu navigasi:** header dan footer memiliki menu **Creator**.
 - **Login:** tombol **Sign in** (Google) di header dihapus.
-- **Service worker:** `assets/sw.js` melakukan unregister + hapus cache lama, lalu halaman fallback statis memuat ulang bersih.
+- **Service worker:** `public/assets/sw.js` melakukan unregister + hapus cache lama, lalu halaman fallback statis memuat ulang bersih.
 - **Cache:** file cache identitas lama dibersihkan.
 
 > Identifier internal (key `localStorage`, event kustom, dan properti internal lainnya) dipertahankan agar mesin preview/editor tetap berfungsi. Identifier ini tidak tampil di UI.
@@ -310,16 +328,16 @@ Semua path yang bukan `/api/*`, `/releases/*`, `/app/*` dan tidak memiliki ekste
 ### Mengganti foto Creator
 
 1. Siapkan foto persegi (disarankan minimal 512×512, JPG/PNG).
-2. Timpa file `assets/creator-avatar.jpg` (dan `docs/creator-avatar.jpg` untuk halaman showcase).
+2. Timpa file `public/assets/creator-avatar.jpg` (dan `docs/creator-avatar.jpg` untuk halaman showcase).
 3. Refresh dengan `Ctrl+Shift+R`.
 
 ### Mengubah tautan media sosial
 
-Tautan ada di `assets/index.js` (cari string `tiktok.com`, `instagram.com`, `github.com`) untuk situs utama, dan di `docs/index.html` untuk halaman showcase.
+Tautan ada di `public/assets/index.js` (cari string `tiktok.com`, `instagram.com`, `github.com`) untuk situs utama, dan di `docs/index.html` untuk halaman showcase.
 
 ### Mengubah data sekolah / bio Creator
 
-Cari komponen `NeCreator` di `assets/index.js` dan ubah teks fakta (Sekolah, Jurusan, Kelas, alias).
+Cari komponen `NeCreator` di `public/assets/index.js` dan ubah teks fakta (Sekolah, Jurusan, Kelas, alias).
 
 ### Mengubah base API
 
@@ -329,15 +347,15 @@ Konstanta `UPSTREAM` di `serve.py` berisi alamat endpoint API data yang dipakai 
 
 ### Mengubah branding lain
 
-- `index.html` — title, meta, manifest, logo, CSS halaman Creator.
-- `assets/site.webmanifest` — nama & ikon PWA.
-- `assets/nihongo-mark.svg` — logo/favicon.
-- `assets/social-card.svg` — kartu sosial.
-- `assets/index.js` — teks di dalam SPA (minified; setelah edit, validasi sintaks dengan `node --check` pada salinan `.mjs`).
+- `public/index.html` — title, meta, manifest, logo, CSS halaman Creator.
+- `public/assets/site.webmanifest` — nama & ikon PWA.
+- `public/assets/nihongo-mark.svg` — logo/favicon.
+- `public/assets/social-card.svg` — kartu sosial.
+- `public/assets/index.js` — teks di dalam SPA (minified; setelah edit, validasi sintaks dengan `node --check` pada salinan `.mjs`).
 
-> Setelah mengubah `assets/index.js`, wajib cek sintaks:
+> Setelah mengubah `public/assets/index.js`, wajib cek sintaks:
 > ```bash
-> cp assets/index.js /tmp/check.mjs && node --check /tmp/check.mjs
+> cp public/assets/index.js /tmp/check.mjs && node --check /tmp/check.mjs
 > ```
 
 ---
@@ -394,7 +412,7 @@ curl -sI https://ikyletwar.github.io/nihongoeditz/ | head -5
 | Import link gagal | Pastikan link share CapCut/Alight Motion/TikTok/YouTube valid. |
 | Data template tidak berubah | Hapus folder `cache/` lalu restart server. Folder ini dibuat otomatis dan tidak di-commit. |
 | Preview video tidak mau play | Preview di-redirect ke server data; pastikan tidak ada blocker yang memblokir request tersebut. |
-| Perubahan `assets/index.js` membuat halaman putih | Cek sintaks dengan `node --check` (salin dulu ke `.mjs`). Kembalikan versi terakhir lalu ulangi patch. |
+| Perubahan `public/assets/index.js` membuat halaman putih | Cek sintaks dengan `node --check` (salin dulu ke `.mjs`). Kembalikan versi terakhir lalu ulangi patch. |
 | Ingin mulai bersih | Hapus `.ffprof*`, `cache/`, `__pycache__/`, `backup/` (tidak diperlukan untuk runtime). |
 
 Log server ditulis ke stderr; setiap request terlihat seperti `127.0.0.1 "GET /id HTTP/1.1" 200 -`.

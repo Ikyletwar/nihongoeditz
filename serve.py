@@ -25,6 +25,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 UPSTREAM = "https://templateviral.web.id"
 HERE = pathlib.Path(__file__).resolve().parent
 CACHE = HERE / "cache"
+SITE = HERE / "public"
 CACHE.mkdir(exist_ok=True)
 MAX_CACHE = 8 * 1024 * 1024  # cache GET bodies up to this size
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get("PORT", "8099"))
@@ -170,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
         auth = (self.headers.get("Cookie") or "") + "|" + (self.headers.get("Authorization") or "")
         if method == "GET":
             if is_page_route(path):
-                f = HERE / "index.html"
+                f = SITE / "index.html"
                 if f.exists():
                     return self.send_body(200, {"Content-Type": "text/html; charset=utf-8"},
                                           f.read_bytes())
@@ -180,7 +181,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_body(meta["status"], meta["headers"], data)
             seeded = SEED.get(target)
             if seeded:
-                f = HERE / seeded
+                f = SITE / seeded
                 if f.exists():
                     data = f.read_bytes()
                     ctype = {
@@ -198,8 +199,8 @@ class Handler(BaseHTTPRequestHandler):
             self.log_error("data fetch failed: %s", e)
             if method == "GET":
                 seeded = SEED.get("/id")
-                if seeded and (HERE / seeded).exists():
-                    data = (HERE / seeded).read_bytes()
+                if seeded and (SITE / seeded).exists():
+                    data = (SITE / seeded).read_bytes()
                     return self.send_body(200, {"Content-Type": "text/html; charset=utf-8"}, data)
             return self.send_body(502, {"Content-Type": "text/plain; charset=utf-8"},
                                   ("Data service unavailable: %s" % e).encode())
