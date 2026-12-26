@@ -52,10 +52,10 @@ SEED = {
     "/app/social-card.svg": "assets/social-card.svg",
     "/site.webmanifest": "assets/site.webmanifest",
     "/sw.js": "assets/sw.js",
-    "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/index-BDaqgwkf.js": "assets/index.js",
-    "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/index-kr_BcoKP.css": "assets/index.css",
-    "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/react-vendor-CEljCMst.js": "assets/react-vendor.js",
-    "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/ui-vendor-Bf-_hXep.js": "assets/ui-vendor.js",
+    "/releases/5516e53ebe9151b97ebca88e08c07a958a71d800/dist/assets/index-CznkVU5h.js": "assets/index.js",
+    "/releases/5516e53ebe9151b97ebca88e08c07a958a71d800/dist/assets/index-GgvBBxv3.css": "assets/index.css",
+    "/releases/5516e53ebe9151b97ebca88e08c07a958a71d800/dist/assets/react-vendor-CEljCMst.js": "assets/react-vendor.js",
+    "/releases/5516e53ebe9151b97ebca88e08c07a958a71d800/dist/assets/ui-vendor-DiQZYya2.js": "assets/ui-vendor.js",
 }
 PREVIEW_RE = re.compile(r"^/api/t/[^/]+/preview(?:-[a-z]+)?$")
 
@@ -182,7 +182,8 @@ class Handler(BaseHTTPRequestHandler):
         req = urllib.request.Request(UPSTREAM + self.path, data=body, method=method)
         req.add_header("User-Agent", BROWSER_UA)
         req.add_header("Accept-Encoding", "identity")
-        for h in ("Accept", "Accept-Language", "Range", "Cookie", "Authorization", "Content-Type"):
+        for h in ("Accept", "Accept-Language", "Range", "Cookie", "Authorization", "Content-Type",
+                  "x-tv-proto", "x-tv-reply", "x-tv-request", "x-tv-key", "x-tv-compress", "x-tv-fp"):
             v = self.headers.get(h)
             if v:
                 req.add_header(h, v)
@@ -214,17 +215,15 @@ class Handler(BaseHTTPRequestHandler):
         target = path + ("?" + query if query else "")
         if method == "GET" and PREVIEW_RE.match(path):
             return self.redirect_preview()
-        if method == "GET" and path == "/api/resolve-queue":
-            return self.send_body(200, {"Content-Type": "application/json; charset=utf-8"},
-                                  b'{"position":0,"state":"running"}')
         auth = (self.headers.get("Cookie") or "") + "|" + (self.headers.get("Authorization") or "")
+        encrypted = bool(self.headers.get("x-tv-proto"))
         if method == "GET":
             if is_page_route(path):
                 f = SITE / "index.html"
                 if f.exists():
                     return self.send_body(200, {"Content-Type": "text/html; charset=utf-8"},
                                           f.read_bytes())
-            cached = cache_read(target, auth)
+            cached = None if encrypted else cache_read(target, auth)
             if cached:
                 meta, data = cached
                 if path.startswith("/api/imports"):
@@ -299,7 +298,8 @@ class Handler(BaseHTTPRequestHandler):
         if len(body_data) <= MAX_CACHE:
             if path.startswith("/api/imports") and "json" in ctype.lower():
                 body_data = scrub_import_queue(body_data)
-            cache_write(target, status, headers, body_data, auth)
+            if not encrypted:
+                cache_write(target, status, headers, body_data, auth)
             return self.send_body(status, headers, body_data)
         # too large to cache: stream the already-read prefix + rest
         self.send_response(status)

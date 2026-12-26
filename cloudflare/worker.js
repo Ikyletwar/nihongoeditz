@@ -14,10 +14,10 @@ const SEED = {
   "/app/social-card.svg": "/assets/social-card.svg",
   "/site.webmanifest": "/assets/site.webmanifest",
   "/sw.js": "/assets/sw.js",
-  "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/index-BDaqgwkf.js": "/assets/index.js",
-  "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/index-kr_BcoKP.css": "/assets/index.css",
-  "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/react-vendor-CEljCMst.js": "/assets/react-vendor.js",
-  "/releases/ba0c610bb40db9c78801396b8d2641a4108a1a06/dist/assets/ui-vendor-Bf-_hXep.js": "/assets/ui-vendor.js",
+  "/releases/5516e53ebe9151b97ebca88e08c07a958a71d800/dist/assets/index-CznkVU5h.js": "/assets/index.js",
+  "/releases/5516e53ebe9151b97ebca88e08c07a958a71d800/dist/assets/index-GgvBBxv3.css": "/assets/index.css",
+  "/releases/5516e53ebe9151b97ebca88e08c07a958a71d800/dist/assets/react-vendor-CEljCMst.js": "/assets/react-vendor.js",
+  "/releases/5516e53ebe9151b97ebca88e08c07a958a71d800/dist/assets/ui-vendor-DiQZYya2.js": "/assets/ui-vendor.js",
 };
 
 const PREVIEW_RE = /^\/api\/t\/[^/]+\/preview(?:-[a-z]+)?$/;
@@ -116,14 +116,6 @@ export default {
       return Response.redirect(UPSTREAM + path + url.search, 302);
     }
 
-    // Lokal tanpa antrean: jawab instan tanpa menunggu queue upstream.
-    if (method === "GET" && path === "/api/resolve-queue") {
-      return new Response(JSON.stringify({ position: 0, state: "running" }), {
-        status: 200,
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-      });
-    }
-
     // Semua rute halaman memakai shell SPA NihongoEditz.
     if ((method === "GET" || method === "HEAD") && isPageRoute(path)) {
       const shell = await serveAsset(env, request, "/index.html");
@@ -143,7 +135,10 @@ export default {
     const headers = new Headers();
     headers.set("User-Agent", BROWSER_UA);
     headers.set("Accept-Encoding", "identity");
-    for (const name of ["Accept", "Accept-Language", "Range", "Cookie", "Authorization", "Content-Type"]) {
+    for (const name of [
+      "Accept", "Accept-Language", "Range", "Cookie", "Authorization", "Content-Type",
+      "x-tv-proto", "x-tv-reply", "x-tv-request", "x-tv-key", "x-tv-compress", "x-tv-fp",
+    ]) {
       const value = request.headers.get(name);
       if (value) headers.set(name, value);
     }
