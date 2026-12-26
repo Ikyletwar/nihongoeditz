@@ -113,7 +113,6 @@ def strip_hop(headers: dict) -> dict:
             continue
         if k.lower() in ("set-cookie",):
             v = re.sub(r";\s*domain=[^;]*", "", v, flags=re.I)
-            v = re.sub(r";\s*secure\b", "", v, flags=re.I)
             v = re.sub(r";\s*samesite=none", "; SameSite=Lax", v, flags=re.I)
         elif k.lower() == "location" and v.startswith(UPSTREAM):
             v = v.replace(UPSTREAM, "", 1)

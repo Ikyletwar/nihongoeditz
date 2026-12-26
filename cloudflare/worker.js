@@ -62,7 +62,6 @@ function isPageRoute(path) {
 function cleanCookie(cookie) {
   return cookie
     .replace(/;\s*domain=[^;]*/gi, "")
-    .replace(/;\s*secure\b/gi, "")
     .replace(/;\s*samesite=none/gi, "; SameSite=Lax");
 }
 
